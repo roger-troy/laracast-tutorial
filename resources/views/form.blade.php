@@ -1,6 +1,6 @@
 <x-layout title="Contact">
 
-    <h1> Form </h1>
+    <h1> Placeholder Form </h1>
 
     <div>
         <p>
@@ -8,6 +8,6 @@
     </p>
     </div>
 
-    
+
 
 </x-layout>
