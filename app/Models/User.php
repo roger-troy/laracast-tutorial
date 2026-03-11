@@ -45,4 +45,13 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    //Give user ideas
+    public function ideas(){
+        return$this->hasMany(Idea::class);
+    }
+
+    public function isAdmin(){
+        return $this->id=='1';
+    }
 }

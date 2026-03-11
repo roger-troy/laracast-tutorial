@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\IdeaRequest;
 use App\Models\Idea;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class IdeaController extends Controller
 {
@@ -26,7 +28,14 @@ class IdeaController extends Controller
         //     ->get();
 
 
-        $ideas = Idea::all();
+        //$ideas = Idea::all();
+        // $ideas = Idea::query()->where([
+        //     'user_id'=> Auth::id(),
+        // ])->get();
+
+        $ideas = Auth::user()->ideas;
+
+
 
 
         //dd($ideas);
@@ -44,6 +53,7 @@ class IdeaController extends Controller
      */
     public function create()
     {
+        //Gate::authorize('create',Idea::class);
         return view('ideas.create');
     }
 
@@ -59,10 +69,12 @@ class IdeaController extends Controller
         //    'description'=>['required', 'min:10'] //Laravel Validation Rules
         //]);
 
-        Idea::create([
+
+        Auth::user()->ideas()->create([
 
             'description' => request('description'),
-            'state' => 'N/A'
+            'state' => 'N/A',
+            'user_id' => Auth::id()
 
         ]);
 
@@ -75,6 +87,10 @@ class IdeaController extends Controller
      */
     public function show(Idea $idea)
     {
+
+        Gate::authorize('update', $idea);
+
+
         return view('ideas.show', [
         'idea' => $idea
         ]);
@@ -95,6 +111,8 @@ class IdeaController extends Controller
      */
     public function update(IdeaRequest $request, Idea $idea)
     {
+        Gate::authorize('update', $idea);
+        
         $idea->update([
             'description' => request('description')
         ]);
