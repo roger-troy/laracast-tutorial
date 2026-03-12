@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\IdeaRequest;
 use App\Models\Idea;
+use App\Notifications\IdeaPublished;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -70,13 +71,17 @@ class IdeaController extends Controller
         //]);
 
 
-        Auth::user()->ideas()->create([
+        $idea = Auth::user()->ideas()->create([
 
             'description' => request('description'),
             'state' => 'N/A',
             'user_id' => Auth::id()
 
         ]);
+
+        //notify user
+        Auth::user()->
+        notify(new IdeaPublished($idea));
 
         return redirect('ideas'); //Redirect back to home
 
@@ -112,7 +117,7 @@ class IdeaController extends Controller
     public function update(IdeaRequest $request, Idea $idea)
     {
         Gate::authorize('update', $idea);
-        
+
         $idea->update([
             'description' => request('description')
         ]);
