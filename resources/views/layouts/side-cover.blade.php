@@ -1,0 +1,9 @@
+{{-- <div class="position-relative bg-gradient-info h-100 m-3 px-7 border-radius-lg d-flex flex-column justify-content-center overflow-hidden" style="background-image: url('../../assets/img/neda/header.jpg'); background-size: cover;"> --}}
+{{-- <div class="position-relative bg-gradient-info h-100 m-3 px-7 border-radius-lg d-flex flex-column justify-content-center overflow-hidden" style="background-image: url('../../assets/img/data-center-facility-employing-deep-learning-technology.jpg'); background-size: cover;"> --}}
+<div class="position-relative bg-gradient-info h-100 m-3 px-7 border-radius-lg d-flex flex-column justify-content-center overflow-hidden" style="background-image: url('../../assets/img/camera-photography-design-studio-editing-concept.jpg'); background-size: cover;">
+  <span class="mask bg-gradient-info opacity-6"></span>
+  {{-- <h1 class="mt-5 text-white font-weight-bolder position-relative fadeIn4 fadeInTop text-shadow-2">ICTS HelpDesk</h1>
+  <p class="text-white lead position-relative fadeIn4 fadeInBottom text-shadow-1">Welcome to the DEPDev ICTS HelpDesk your go-to system for efficient ICT support and bug reporting. Whether you’re facing technical issues or system bugs, easily submit a ticket and track its progress. Our dedicated team ensures prompt resolutions and seamless communication, helping you stay productive.</p> --}}
+  <h1 class="mt-5 text-white font-weight-bolder position-relative text-shadow-2 mb-4">ICTS HelpDesk</h1>
+  <p class="text-white lead position-relative text-shadow-2">Welcome to the DEPDev ICTS HelpDesk your go-to system for efficient ICT support and bug reporting. Whether you’re facing technical issues or system bugs, easily submit a ticket and track its progress. Our dedicated team ensures prompt resolutions and seamless communication, helping you stay productive.</p>
+</div>
